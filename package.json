@@ -1,0 +1,11 @@
+{
+  "name": "idta-completion",
+  "private": true,
+  "description": "Questionnaire that completes the ICO International Data Transfer Agreement (A1.0) from answers",
+  "scripts": {
+    "test": "node --test tests/fill.test.js",
+    "build": "node tools/build-page.js",
+    "fill": "node tools/fill.js"
+  },
+  "engines": { "node": ">=18" }
+}
