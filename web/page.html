@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDTA questionnaire</title>
+<meta name="claude:search" content="A questionnaire that walks through every question in Parts 1 to 3 of the UK International Data Transfer Agreement (IDTA) and writes the answers into the official Word template. A person fills in parties, transfer details, transferred data, security requirements and optional clauses, saves several agreements, and downloads the completed .docx. Looks like a long structured form under a deep blue title band. Also known as an IDTA builder, transfer agreement form or contract template filler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070f26);--panel:light-dark(#fff,#0e1a3d);--ink:light-dark(#0f1630,#e8ecf7);--mute:light-dark(#4a5578,#a8b2cf);--line:light-dark(#d6dbea,#24315c);--band:#0b1f4b;--acc:#e0115f;--accsoft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0a7a4f,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:130px}
+a{color:inherit}
+code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:28px 0 22px}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+header p{margin:8px 0 0;max-width:70ch;color:#d5dcf2}
+.notice{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:15px;color:#eef1fb;max-width:900px}
+.notice a{color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.tools .grow{flex:1 1 200px}
+select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+select,input[type=text],input[type=date],textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,label.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.nav a b{color:var(--acc);font-weight:700}
+.nav a.done b{color:var(--ok)}
+main{padding:22px 0 60px;display:grid;gap:22px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+section h2{font-size:26px;margin-bottom:6px}
+section>p.sub{color:var(--mute);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 22px}
+.item{display:grid;gap:6px;align-content:start}
+.item.wide{grid-column:1/-1}
+.item>label,.item>.q{font-weight:500}
+.group{grid-column:1/-1;border-top:2px solid var(--band);padding-top:12px;margin-top:6px}
+:root[data-theme=dark] .group{border-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .group{border-color:var(--acc)}}
+.group h3{font-size:19px}
+.note{color:var(--mute);font-size:14px;margin:2px 0 0}
+.opts{display:grid;gap:6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+label.opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+label.opt:has(input:checked){border-color:var(--acc);background:var(--accsoft)}
+.off{display:none}
+.clear{justify-self:start;border:0;background:none;color:var(--mute);padding:0;min-height:0;font-size:14px;text-decoration:underline}
+#checks{border-left:6px solid var(--acc)}
+#checks ul{margin:8px 0 0;padding-left:20px}
+#checks.clean{border-left-color:var(--ok)}
+.status{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:min(640px,94vw)}
+dialog::backdrop{background:rgba(5,10,30,.5)}
+footer{color:var(--mute);font-size:14px;padding:0 0 40px}
+@media(max-width:600px){section{padding:16px}header{padding:20px 0 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>IDTA questionnaire</h1>
+<p>Answer every question the parties complete in Parts 1 to 3 of the ICO International Data Transfer Agreement, VERSION A1.0. The page writes your answers into the official ICO Word template and leaves Part 4 (Mandatory Clauses) untouched.</p>
+<div class="notice"><span>The ICO has said it plans to update the IDTA and the Addendum following the Data (Use and Access) Act 2025, and to keep using the current versions until then. Check the <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/appropriate-safeguards/what-are-standard-data-protection-clauses-the-uk-idta-and-the-addendum/">ICO guidance page</a> for a newer version before relying on this one. This tool fills in the template; it is not legal advice.</span></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<div class="tools">
+  <select id="rec" class="grow" aria-label="Saved agreements"><option value="">Current draft (not yet saved)</option></select>
+  <button id="new" type="button">New</button>
+  <button id="save" type="button">Save</button>
+  <button id="del" type="button">Delete</button>
+  <button id="gen" type="button" class="primary">Download completed IDTA (.docx)</button>
+  <button id="more" type="button" aria-haspopup="dialog">Answers file</button>
+</div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+</div></div>
+
+<main class="wrap" id="main">
+<form id="form" autocomplete="off"></form>
+<section id="checks" aria-live="polite"><h2>Before you generate</h2><p class="sub">These checks come from the IDTA's own wording. They are prompts to review, not a legal assessment, and they do not stop the document being generated.</p><ul id="checklist"></ul>
+<div class="row"><button type="button" class="primary" id="gen2">Download completed IDTA (.docx)</button><span class="status" id="status"></span></div></section>
+</main>
+
+<footer class="wrap">Template: ICO International Data Transfer Agreement, VERSION A1.0, in force 21 March 2022, downloaded from ico.org.uk (SHA-256 <code id="sha"></code>). The &ldquo;Signed:&rdquo; boxes are left blank for each signatory. Your saved agreements are private to you on this page.</footer>
+
+<dialog id="dlg">
+  <h2 style="font-size:22px">Answers file</h2>
+  <p class="note">Keep a copy of the answers, move them to another device, or paste them into a Claude project chat to have the IDTA filled from there.</p>
+  <div class="row">
+    <button type="button" id="dl-json">Download answers (.json)</button>
+    <button type="button" id="copy-json">Copy answers</button>
+    <label class="btn" style="display:inline-flex;align-items:center">Import answers file<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  </div>
+  <p class="note" style="margin-top:14px">Or paste answers JSON here and press Load:</p>
+  <textarea id="paste" aria-label="Paste answers JSON"></textarea>
+  <div class="row"><button type="button" id="load">Load</button><button type="button" id="close">Close</button><span class="status" id="dstatus"></span></div>
+</dialog>
+
+<script>/*CORE*/</script>
+<script>const TEMPLATE_B64 = "/*TEMPLATE*/";</script>
+<script>
+{
+const S = IDTA.SCHEMA, $ = id => document.getElementById(id);
+const DRAFT = 'idta-draft-v1';
+let answers = {}, recId = '', records = new Map(), db = null, uid = null, downloads = null;
+
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isAnswered = (it, a) => { const v = a[it.id]; return Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== ''; };
+
+function itemHtml(it) {
+  if (it.group) return `<div class="group" data-when="${it.when ? S.flatMap(s => s.items).indexOf(it) : ''}"><h3>${escH(it.group)}</h3>${it.note ? `<p class="note">${escH(it.note)}</p>` : ''}</div>`;
+  const wide = it.t === 'area' || it.t === 'radio' || it.t === 'checks' ? ' wide' : '';
+  const note = it.note ? `<p class="note">${escH(it.note)}</p>` : '';
+  if (it.t === 'radio' || it.t === 'checks') {
+    const type = it.t === 'radio' ? 'radio' : 'checkbox';
+    const opts = it.options.map(o => `<label class="opt"><input type="${type}" name="${it.id}" value="${o.v}"${o.only ? ' data-only="1"' : ''}><span>${escH(o.label)}</span></label>`).join('');
+    return `<fieldset class="item${wide}" id="w-${it.id}" style="border:0;padding:0;margin:0"><legend class="q" style="padding:0;margin-bottom:6px;font-weight:500">${escH(it.label)}</legend>${note}<div class="opts">${opts}</div>${type === 'radio' ? `<button type="button" class="clear" data-clear="${it.id}">Clear selection</button>` : ''}</fieldset>`;
+  }
+  const input = it.t === 'area' ? `<textarea id="f-${it.id}" name="${it.id}" rows="3"></textarea>`
+    : `<input id="f-${it.id}" name="${it.id}" type="${it.t === 'date' ? 'date' : 'text'}">`;
+  return `<div class="item${wide}" id="w-${it.id}"><label for="f-${it.id}">${escH(it.label)}</label>${note}${input}</div>`;
+}
+$('form').innerHTML = S.map(s => `<section id="${s.id}"><h2>${escH(s.title)}</h2><div class="grid">${s.items.map(itemHtml).join('')}</div></section>`).join('');
+$('sha').textContent = IDTA.TEMPLATE.sha256;
+
+// a conditional group hides its heading; its items carry the same condition (IDTA.visible)
+const flat = S.flatMap(s => s.items);
+function applyVisibility() {
+  for (const it of flat) {
+    if (it.group) { if (it.when) { const el = document.querySelector(`.group[data-when="${flat.indexOf(it)}"]`); if (el) el.classList.toggle('off', !it.when(answers)); } continue; }
+    const w = $('w-' + it.id);
+    if (w) w.classList.toggle('off', !IDTA.visible(it, answers));
+  }
+}
+function readForm() {
+  const a = {};
+  for (const it of IDTA.ITEMS) {
+    if (it.t === 'radio') { const c = document.querySelector(`input[name="${it.id}"]:checked`); if (c) a[it.id] = c.value; }
+    else if (it.t === 'checks') { const v = [...document.querySelectorAll(`input[name="${it.id}"]:checked`)].map(i => i.value); if (v.length) a[it.id] = v; }
+    else { const v = $('f-' + it.id).value; if (v.trim()) a[it.id] = v; }
+  }
+  return a;
+}
+function writeForm(a) {
+  for (const it of IDTA.ITEMS) {
+    if (it.t === 'radio' || it.t === 'checks') {
+      const vals = it.t === 'radio' ? [a[it.id]] : (Array.isArray(a[it.id]) ? a[it.id] : []);
+      for (const i of document.querySelectorAll(`input[name="${it.id}"]`)) i.checked = vals.includes(i.value);
+    } else $('f-' + it.id).value = a[it.id] == null ? '' : String(a[it.id]);
+  }
+  answers = readForm(); refresh();
+}
+// answers that a hidden question holds are not written to the document
+function effective(a) {
+  const out = {};
+  for (const it of IDTA.ITEMS) if (IDTA.visible(it, a) && a[it.id] != null) out[it.id] = a[it.id];
+  return out;
+}
+function refresh() {
+  applyVisibility();
+  $('nav').innerHTML = S.map(s => {
+    const items = s.items.filter(it => it.id && !$('w-' + it.id).classList.contains('off'));
+    const n = items.filter(it => isAnswered(it, answers)).length;
+    return `<a href="#${s.id}" class="${n === items.length ? 'done' : ''}">${escH(s.title.split(':')[0])} <b>${n}/${items.length}</b></a>`;
+  }).join('') + '<a href="#checks">Checks</a>';
+  const w = IDTA.check(effective(answers));
+  $('checklist').innerHTML = w.length ? w.map(x => `<li>${escH(x)}</li>`).join('') : '<li>No issues found by the built-in checks.</li>';
+  $('checks').classList.toggle('clean', !w.length);
+}
+
+let saveTimer;
+$('form').addEventListener('change', e => {
+  const t = e.target;
+  if (t.type === 'checkbox' && t.checked) { // "none" style options exclude the others
+    const group = [...document.querySelectorAll(`input[name="${t.name}"]`)];
+    if (t.dataset.only) group.forEach(i => { if (i !== t) i.checked = false; });
+    else group.forEach(i => { if (i.dataset.only) i.checked = false; });
+  }
+  answers = readForm(); refresh(); keepDraft();
+});
+$('form').addEventListener('input', () => { answers = readForm(); clearTimeout(saveTimer); saveTimer = setTimeout(() => { refresh(); keepDraft(); }, 400); });
+$('form').addEventListener('click', e => {
+  const c = e.target.closest('[data-clear]'); if (!c) return;
+  for (const i of document.querySelectorAll(`input[name="${c.dataset.clear}"]`)) i.checked = false;
+  answers = readForm(); refresh(); keepDraft();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+
+function keepDraft() { try { localStorage.setItem(DRAFT, JSON.stringify({ recId, answers })); } catch (e) {} }
+function titleOf(a) {
+  const ex = a.exp_name || 'Exporter', im = a.imp_name || 'Importer';
+  return ex + ' to ' + im + (a.start_date ? ' (' + IDTA.formatDate(a.start_date) + ')' : '');
+}
+function status(msg, el = 'status') { $(el).textContent = msg; }
+
+// ---------- saved agreements (private, per person) ----------
+function renderRecords() {
+  const sel = $('rec');
+  const list = [...records.values()].sort((x, y) => (y.updated || '').localeCompare(x.updated || ''));
+  sel.innerHTML = '<option value="">Current draft (not yet saved)</option>' + list.map(r => `<option value="${escH(r.id)}">${escH(r.title || 'Untitled IDTA')}</option>`).join('');
+  sel.value = records.has(recId) ? recId : '';
+}
+$('rec').addEventListener('change', () => {
+  const r = records.get($('rec').value);
+  recId = r ? r.id : '';
+  writeForm(r ? r.answers || {} : {});
+  keepDraft(); status(r ? 'Opened "' + (r.title || 'Untitled IDTA') + '".' : 'New draft.');
+});
+$('new').addEventListener('click', () => { recId = ''; writeForm({}); renderRecords(); keepDraft(); status('New blank agreement.'); window.scrollTo({ top: 0 }); });
+$('save').addEventListener('click', async () => {
+  if (!db || !uid) { keepDraft(); status('Saving to your account is not available in this view. The draft is kept in this browser; use Answers file to keep a copy.'); return; }
+  const col = db.collection('data/users/' + uid);
+  const ref = recId ? col.doc(recId) : col.doc();
+  const body = { title: titleOf(answers), answers, schema: 'idta-a1.0', updated: new Date().toISOString() };
+  $('save').disabled = true;
+  try { await ref.set(body); recId = ref.id; records.set(ref.id, { id: ref.id, ...body }); renderRecords(); keepDraft(); status('Saved "' + body.title + '".'); }
+  catch (e) { status(e && e.code === 'quota_exceeded' ? 'Storage is full. Delete an old agreement and try again.' : 'Could not save (' + ((e && e.code) || 'error') + '). Your draft is still in this browser.'); }
+  finally { $('save').disabled = false; }
+});
+$('del').addEventListener('click', async () => {
+  if (!recId || !db || !uid) { status('Open a saved agreement first.'); return; }
+  const r = records.get(recId);
+  if ($('del').dataset.arm !== recId) { $('del').dataset.arm = recId; $('del').textContent = 'Press again to delete'; status('Press Delete again to remove "' + (r && r.title) + '". The current form stays as a draft.'); setTimeout(() => { $('del').dataset.arm = ''; $('del').textContent = 'Delete'; }, 5000); return; }
+  $('del').dataset.arm = ''; $('del').textContent = 'Delete';
+  try { await db.collection('data/users/' + uid).doc(recId).delete(); records.delete(recId); recId = ''; renderRecords(); keepDraft(); status('Deleted. The answers on screen are kept as an unsaved draft.'); }
+  catch (e) { status('Could not delete (' + ((e && e.code) || 'error') + ').'); }
+});
+
+// ---------- generate ----------
+function b64(s) { const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function fileSafe(s) { return s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120); }
+async function generate(btn) {
+  btn.disabled = true; status('Filling the ICO template...');
+  try {
+    const bytes = await IDTA.fillDocx(b64(TEMPLATE_B64), effective(answers));
+    if (!downloads) { status('Downloads are not available in this view. Open the page on claude.ai, or use Answers file and ask Claude in your project to generate the IDTA.'); return; }
+    const name = 'IDTA - ' + fileSafe((answers.exp_name || 'Exporter') + ' to ' + (answers.imp_name || 'Importer')) + '.docx';
+    await downloads.save({ filename: name, data: new Blob([bytes]) });
+    status('Saved ' + name + '. Review it in Word before anyone signs.');
+  } catch (e) {
+    status(e && e.code === 'declined' ? 'Download cancelled.' : e && e.code === 'rate_limited' ? 'A download prompt is already open.' : 'Could not generate: ' + ((e && (e.message || e.code)) || 'unknown error'));
+  } finally { btn.disabled = false; }
+}
+$('gen').addEventListener('click', () => generate($('gen')));
+$('gen2').addEventListener('click', () => generate($('gen2')));
+
+// ---------- answers file ----------
+const exportObj = () => ({ schema: 'idta-a1.0', template: IDTA.TEMPLATE.version, title: titleOf(answers), answers });
+$('more').addEventListener('click', () => { $('dstatus').textContent = ''; $('dlg').showModal(); });
+$('close').addEventListener('click', () => $('dlg').close());
+$('dl-json').addEventListener('click', async () => {
+  if (!downloads) { status('Downloads are not available here; use Copy answers.', 'dstatus'); return; }
+  try { await downloads.save({ filename: 'IDTA answers - ' + fileSafe(titleOf(answers)) + '.json', data: JSON.stringify(exportObj(), null, 2) }); status('Saved.', 'dstatus'); }
+  catch (e) { status(e && e.code === 'declined' ? 'Cancelled.' : 'Could not save (' + ((e && e.code) || 'error') + ').', 'dstatus'); }
+});
+$('copy-json').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(exportObj(), null, 2)); status('Copied to clipboard.', 'dstatus'); }
+  catch (e) { $('paste').value = JSON.stringify(exportObj(), null, 2); $('paste').select(); status('Copy was blocked; the answers are selected in the box below.', 'dstatus'); }
+});
+function loadJson(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { status('That is not valid JSON.', 'dstatus'); return; }
+  const a = o && typeof o === 'object' ? (o.answers || o) : null;
+  if (!a || typeof a !== 'object') { status('No answers found.', 'dstatus'); return; }
+  const known = new Set(IDTA.ITEMS.map(i => i.id)); const clean = {}; let skipped = 0;
+  for (const k of Object.keys(a)) { if (!known.has(k)) { skipped++; continue; } const v = a[k]; clean[k] = Array.isArray(v) ? v.map(String) : String(v); }
+  recId = ''; writeForm(clean); renderRecords(); keepDraft();
+  status('Loaded ' + Object.keys(clean).length + ' answers' + (skipped ? ', ignored ' + skipped + ' unknown keys' : '') + '. Press Save to keep it as a new agreement.', 'dstatus');
+}
+$('imp').addEventListener('change', async e => { const f = e.target.files[0]; if (f) loadJson(await f.text()); e.target.value = ''; });
+$('load').addEventListener('click', () => loadJson($('paste').value));
+
+// ---------- start ----------
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { recId = d.recId || ''; writeForm(d.answers || {}); } else refresh(); } catch (e) { refresh(); }
+
+if (window.claude && claude.use) {
+  claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+  Promise.all([claude.use('db'), claude.use('user')]).then(async ([d, u]) => {
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id;
+    try {
+      const snap = await db.collection('data/users/' + uid).get();
+      for (const doc of snap.docs) { const v = doc.data(); if (v) records.set(doc.id, { id: doc.id, ...v }); }
+      renderRecords();
+      if (records.size) status(records.size + ' saved agreement' + (records.size > 1 ? 's' : '') + ' available in the list at the top.');
+    } catch (e) { status('Saved agreements could not be loaded right now.'); }
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
